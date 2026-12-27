@@ -23,7 +23,7 @@ export function EditorToolbar({ documentName, onPresets, history, zoom, magnet, 
     { label: 'Redo', onSelect: history.redo, disabled: !history.canRedo }
   ];
   const zoomActions: MenuItem[] = [
-    { label: 'Zoom in', hint: 'Ctrl or Cmd and scroll', onSelect: () => zoom.onChange(Math.min(8, +(zoom.scale * 1.25).toFixed(2))) },
+    { label: 'Zoom in', hint: matchMedia('(pointer: coarse)').matches ? undefined : 'Ctrl or Cmd and scroll', onSelect: () => zoom.onChange(Math.min(8, +(zoom.scale * 1.25).toFixed(2))) },
     { label: 'Zoom out', onSelect: () => zoom.onChange(Math.max(0.3, +(zoom.scale / 1.25).toFixed(2))) },
     'divider',
     { label: 'Fit width', checked: zoom.value === null, onSelect: () => zoom.onChange(null) },

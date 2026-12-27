@@ -11,6 +11,7 @@ export const appStyles = {
     display: 'grid',
     gridTemplateColumns: '260px minmax(0, 1fr) 328px',
     minHeight: '0',
+    isolation: 'isolate',
     '@media (max-width: 900px)': { gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'minmax(0, 1fr)' }
   }),
   side: css({

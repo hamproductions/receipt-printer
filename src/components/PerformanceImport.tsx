@@ -33,10 +33,10 @@ export function PerformanceImport({ config, onImport }: { config: SetlistImporte
     setBusy('catalog');
     setMessage(null);
     try {
-      const loaded = await importer.loadPerformances();
+      const loaded = (await importer.loadPerformances()).filter((performance) => performance.hasSetlist);
       setPerformances(loaded);
       if (!loaded.length) {
-        setMessage({ error: false, text: `${config.name} has no published performances.` });
+        setMessage({ error: false, text: `${config.name} has no published setlists.` });
       }
     } catch (error) {
       setMessage({ error: true, text: failureMessage(error, config.name) });

@@ -19,6 +19,7 @@ type Props = {
   onConnect: (connection: Connection, showAllDevices: boolean) => void;
   onDisconnect: () => void;
   onTest: () => void;
+  onSaveImage: () => void;
 };
 
 const CONNECTIONS: { value: Connection; label: string; detail: string }[] = [
@@ -27,8 +28,9 @@ const CONNECTIONS: { value: Connection; label: string; detail: string }[] = [
   { value: 'serial', label: 'Serial port', detail: 'Printers paired with this computer, or USB serial adapters.' }
 ];
 
-export function PrinterDialog({ open, onClose, printer, busy, status, speed, onSpeed, onConnect, onDisconnect, onTest }: Props) {
+export function PrinterDialog({ open, onClose, printer, busy, status, speed, onSpeed, onConnect, onDisconnect, onTest, onSaveImage }: Props) {
   const [showAllDevices, setShowAllDevices] = useState(false);
+  const canPrint = CONNECTIONS.some((option) => supported(option.value));
 
   return (
     <Modal open={open} onClose={onClose} title="Printer">
@@ -39,6 +41,11 @@ export function PrinterDialog({ open, onClose, printer, busy, status, speed, onS
             <Button onClick={onTest} disabled={busy}>Print a text test page</Button>
             <Button className={css({ color: 'danger' })} onClick={onDisconnect}>Disconnect</Button>
           </div>
+        </>
+      ) : !canPrint ? (
+        <>
+          <p>This browser cannot reach a printer. Print from Chrome or Edge on a computer or an Android phone, or save the design as an image and print that with your printer’s own app.</p>
+          <Button onClick={onSaveImage}>Save as image</Button>
         </>
       ) : (
         <>
@@ -59,17 +66,21 @@ export function PrinterDialog({ open, onClose, printer, busy, status, speed, onS
           <Toggle label="Printer missing from the Bluetooth list? Show every nearby device." value={showAllDevices} onChange={setShowAllDevices} />
         </>
       )}
-      <RadioGroup.Root value={speed} onValueChange={({ value }) => onSpeed(value as Speed)} className={css({ display: 'grid', gap: '8px', marginTop: '16px' })}>
-        <RadioGroup.Label className={css({ color: 'ink.soft', fontSize: '13px' })}>Sending speed</RadioGroup.Label>
-        {(Object.keys(SPEEDS) as Speed[]).map((value) => (
-          <RadioGroup.Item key={value} value={value} className={css({ display: 'flex', alignItems: 'start', gap: '8px', minHeight: '44px', cursor: 'pointer' })}>
-            <RadioGroup.ItemControl className={css({ flex: 'none', width: '18px', height: '18px', marginTop: '2px', border: '1px solid {colors.ink.soft}', borderRadius: '50%', '&[data-state="checked"]': { borderWidth: '5px', borderColor: 'ink' }, '&[data-focus-visible]': { outline: '3px solid {colors.accent}', outlineOffset: '2px' } })} />
-            <RadioGroup.ItemText><strong>{SPEEDS[value].label}</strong> {SPEEDS[value].detail}</RadioGroup.ItemText>
-            <RadioGroup.ItemHiddenInput />
-          </RadioGroup.Item>
-        ))}
-      </RadioGroup.Root>
-      <p className={panelStyles.note}>If a print stops halfway, comes out garbled or skips lines, step down a speed.</p>
+      {canPrint && (
+        <>
+          <RadioGroup.Root value={speed} onValueChange={({ value }) => onSpeed(value as Speed)} className={css({ display: 'grid', gap: '8px', marginTop: '16px' })}>
+            <RadioGroup.Label className={css({ color: 'ink.soft', fontSize: '13px' })}>Sending speed</RadioGroup.Label>
+            {(Object.keys(SPEEDS) as Speed[]).map((value) => (
+              <RadioGroup.Item key={value} value={value} className={css({ display: 'flex', alignItems: 'start', gap: '8px', minHeight: '44px', cursor: 'pointer' })}>
+                <RadioGroup.ItemControl className={css({ flex: 'none', width: '18px', height: '18px', marginTop: '2px', border: '1px solid {colors.ink.soft}', borderRadius: '50%', '&[data-state="checked"]': { borderWidth: '5px', borderColor: 'ink' }, '&[data-focus-visible]': { outline: '3px solid {colors.accent}', outlineOffset: '2px' } })} />
+                <RadioGroup.ItemText><strong>{SPEEDS[value].label}</strong> {SPEEDS[value].detail}</RadioGroup.ItemText>
+                <RadioGroup.ItemHiddenInput />
+              </RadioGroup.Item>
+            ))}
+          </RadioGroup.Root>
+          <p className={panelStyles.note}>If a print stops halfway, comes out garbled or skips lines, step down a speed.</p>
+        </>
+      )}
       {status.message && <p className={css({ margin: '12px 0 0', fontWeight: '600', '&[data-error]': { color: 'danger' } })} data-error={status.kind === 'error' || undefined}>{status.message}</p>}
     </Modal>
   );

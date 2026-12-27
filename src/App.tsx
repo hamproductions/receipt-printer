@@ -1318,6 +1318,7 @@ export function App() {
         onConnect={(connection, showAllDevices) => void connectPrinter(connection, showAllDevices)}
         onDisconnect={() => void disconnectPrinter()}
         onTest={() => void runTestPage()}
+        onSaveImage={exportPng}
       />
 
       <input
