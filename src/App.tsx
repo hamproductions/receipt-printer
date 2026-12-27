@@ -922,9 +922,10 @@ export function App() {
 
   function shelve() {
     const name = doc.name.trim();
-    const existing = name ? shelf.find((item) => item.doc.name.trim() === name) : undefined;
+    const saved = loadShelf();
+    const existing = name ? saved.find((item) => item.doc.name.trim() === name) : undefined;
     const entry = { id: existing?.id ?? `${Date.now()}`, savedAt: Date.now(), doc };
-    const next = [entry, ...shelf.filter((item) => item.id !== entry.id)].slice(0, 30);
+    const next = [entry, ...saved.filter((item) => item.id !== entry.id)];
     if (saveShelf(next)) {
       setShelf(next);
       flash(existing ? `Updated “${name}” in my designs.` : `Saved “${doc.name || 'Untitled'}” to my designs.`);
@@ -934,7 +935,7 @@ export function App() {
   }
 
   function removeShelved(id: string) {
-    const next = shelf.filter((item) => item.id !== id);
+    const next = loadShelf().filter((item) => item.id !== id);
     saveShelf(next);
     setShelf(next);
   }

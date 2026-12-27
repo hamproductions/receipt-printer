@@ -14,7 +14,7 @@ export const account = createDirect({
   collections: {
     designs: listCollection({
       key: 'inkless:shelf',
-      mark: 'inkless-designs',
+      mark: 'personal-sync:inkless-designs',
       storage: quietStorage,
       order: (left, right) => (right as ShelfItem).savedAt - (left as ShelfItem).savedAt,
       rule: inOnePiece,
@@ -22,7 +22,7 @@ export const account = createDirect({
     }),
     templates: listCollection({
       key: 'inkless:templates',
-      mark: 'inkless-templates',
+      mark: 'personal-sync:inkless-templates',
       storage: quietStorage,
       rule: inOnePiece,
       title: (item) => (item as AppManifest).name

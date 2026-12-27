@@ -103,7 +103,7 @@ export function PresetDrawer({ open, shelf, printed, onClose, onPick, onRemove, 
                   className={panelStyles.danger}
                   aria-label={`Delete template ${template.name}`}
                   onClick={() => {
-                    const next = templates.filter((item) => item.id !== template.id);
+                    const next = userTemplates().filter((item) => item.id !== template.id);
                     saveTemplates(next);
                     setTemplates(next);
                   }}
