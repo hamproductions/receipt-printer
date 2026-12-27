@@ -3,6 +3,7 @@ import type { Doc } from '../doc';
 import { ensureFonts } from '../fonts';
 import type { PrintedItem, ShelfItem } from '../persistence';
 import { buildApp, saveTemplates, userTemplates } from '../apps/registry';
+import { AccountLine } from '../personal/AccountLine';
 import { PRESETS } from '../presets';
 import { invalidateLayers, renderDoc } from '../render';
 import { appTokens, fontSpecs, layOut } from '../prepare';
@@ -155,6 +156,7 @@ export function PresetDrawer({ open, shelf, printed, onClose, onPick, onRemove, 
             ))}
           </ul>
         )}
+        <AccountLine />
     </Modal>
   );
 }
